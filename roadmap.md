@@ -1,0 +1,6 @@
+- [x] Extend all featured project details to the four-section format.
+- [x] Add separate enquiry pages for Glossily, VCX and Figma-to-Web Builds.
+- [x] Change the main header name to lubna.dev.
+- [x] Verify project-to-contact flows on desktop and mobile.
+- [x] Format the uploaded resume on a dedicated page and link the Resume button.
+- [x] Verify resume navigation, mobile layout and PDF printing.

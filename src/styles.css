@@ -1,0 +1,197 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(0.16 0.025 265);
+  --foreground: oklch(0.96 0.01 250);
+  --card: oklch(0.21 0.03 265);
+  --card-foreground: oklch(0.96 0.01 250);
+  --popover: oklch(0.21 0.03 265);
+  --popover-foreground: oklch(0.96 0.01 250);
+  --primary: oklch(0.82 0.14 180);
+  --primary-foreground: oklch(0.16 0.025 265);
+  --primary-glow: oklch(0.68 0.2 295);
+  --secondary: oklch(0.26 0.035 265);
+  --secondary-foreground: oklch(0.96 0.01 250);
+  --muted: oklch(0.26 0.035 265);
+  --muted-foreground: oklch(0.72 0.03 255);
+  --accent: oklch(0.68 0.2 295);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.82 0.14 180);
+  --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --shadow-glow: 0 20px 50px -15px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); }
+
+@utility text-gradient {
+  background-image: linear-gradient(110deg, var(--primary), var(--primary-glow), var(--primary));
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s var(--ease-soft) infinite;
+}
+@utility bg-gradient-primary { background-image: var(--gradient-primary); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+
+:root { --ease-out: cubic-bezier(.22,1,.36,1); --ease-soft: cubic-bezier(.65,0,.35,1); }
+.reveal { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(6px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); will-change: opacity, transform; }
+.reveal.in { opacity: 1; transform: none; filter: none; }
+@keyframes gradient-pan { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
+@keyframes glow-pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 0%, transparent), var(--shadow-glow) } 50% { box-shadow: 0 0 0 8px color-mix(in oklab, var(--primary) 12%, transparent), var(--shadow-glow) } }
+.animate-glow-pulse { animation: glow-pulse 3.5s var(--ease-soft) infinite; }
+a, button { transition-timing-function: var(--ease-out); }
+::selection { background: color-mix(in oklab, var(--primary-glow) 45%, transparent); }
+
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-14px) } }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+@keyframes blob { 0%,100% { transform: translate(0,0) scale(1) } 33% { transform: translate(40px,-30px) scale(1.1) } 66% { transform: translate(-30px,20px) scale(.95) } }
+@keyframes blink { 50% { opacity: 0 } }
+@keyframes bounce-down { 0%,100% { transform: translateY(0) } 50% { transform: translateY(8px) } }
+@keyframes shine { from { transform: translateX(-120%) skewX(-20deg) } to { transform: translateX(220%) skewX(-20deg) } }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
+.animate-blob { animation: blob 18s ease-in-out infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+.animate-bounce-down { animation: bounce-down 1.8s ease-in-out infinite; }
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, oklch(1 0 0 / 35%), transparent); transform: translateX(-120%) skewX(-20deg); }
+.btn-shine { transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+.btn-shine:hover { transform: translateY(-2px); }
+.btn-shine:active { transform: translateY(0) scale(.98); }
+.btn-shine:hover::after { animation: shine .9s var(--ease-out); }
+.grid-bg { background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; filter: none; }
+}
+
+/* Resume print palette stays independent of the portfolio's screen theme. */
+:root {
+  --resume-paper: oklch(1 0 0);
+  --resume-ink: oklch(0.22 0.015 265);
+  --resume-muted: oklch(0.4 0.015 265);
+  --resume-accent: oklch(0.4 0.065 180);
+  --resume-rule: oklch(0.85 0 0);
+}
+@media print {
+  @page { size: A4; margin: 12mm 16mm; }
+  html:has(.resume-page), body:has(.resume-page) { background: var(--resume-paper); }
+  .resume-page {
+    --background: var(--resume-paper);
+    --foreground: var(--resume-ink);
+    --muted-foreground: var(--resume-muted);
+    --primary: var(--resume-accent);
+    --border: var(--resume-rule);
+    min-height: auto;
+    print-color-adjust: exact;
+  }
+  .resume-toolbar, .resume-eyebrow { display: none; }
+  .resume-document { max-width: none; padding: 0; }
+  .resume-document .space-y-9 > :not(:last-child), .resume-document .space-y-7 > :not(:last-child) { margin-block-end: 12px; }
+  .resume-section article { break-inside: avoid; }
+  .resume-heading { margin-bottom: 20px; }
+  .resume-heading h1 { font-size: 30px; }
+  .resume-heading > p { font-size: 16px; }
+  .resume-section { padding-top: 12px; }
+  .resume-section h2 { margin-bottom: 8px; }
+  .resume-section h2, .resume-section h3 { break-after: avoid; }
+  .resume-section li, .resume-section dl > div { break-inside: avoid; }
+  .resume-section p, .resume-section li, .resume-section dd { font-size: 11px; line-height: 1.5; }
+  .resume-section h3 { font-size: 14px; }
+  .resume-section dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resume-heading a { text-decoration: none; }
+}
