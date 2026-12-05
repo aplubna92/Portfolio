@@ -4,7 +4,9 @@ import {
   ArrowUp, Briefcase, ChevronDown, Code2, Database, Download, GraduationCap, Github, Languages,
   Linkedin, Mail, MapPin, Phone, Plug, Send, Server, Wrench, X, Layout, CheckCircle2, ArrowUpRight,
 } from "lucide-react";
-import photo from "@/assets/lubna.png.asset.json";
+// import photo from "@/assets/lubna.png.asset.json";
+import photo from "../assets/lubna.jpg";
+
 import { Counter, Reveal, TiltCard, Typing } from "@/components/portfolio/effects";
 import { Button } from "@/components/ui/button";
 
@@ -159,7 +161,7 @@ function Photo({ size, eager = false }: { size: string; eager?: boolean }) {
   return (
     <div className={`relative ${size}`}>
       <div className="animate-spin-slow absolute -inset-1.5 rounded-full bg-gradient-primary blur-[2px]" />
-      <img src={photo.url} alt="Lubna AP" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} className="relative h-full w-full rounded-full border-4 border-background bg-secondary object-cover" />
+      <img src={photo} alt="Lubna AP" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} className="relative h-full w-full rounded-full border-4 border-background bg-secondary object-cover" />
     </div>
   );
 }

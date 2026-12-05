@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowUpRight, Mail, Phone, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/portfolio/effects";
-import photo from "@/assets/lubna.png.asset.json";
+import photo from "../../assets/lubna.jpg";
 
 export function projectContactHead(name: string) {
   return {
@@ -43,7 +43,7 @@ export function ProjectContact({ name, intro }: { name: string; intro: string })
         <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
           <Reveal className="space-y-7">
             <div className="flex items-center gap-4">
-              <img src={photo.url} alt="Lubna AP" className="h-20 w-20 shrink-0 rounded-full border-2 border-primary/40 object-cover" />
+              <img src={photo} alt="Lubna AP" className="h-20 w-20 shrink-0 rounded-full border-2 border-primary/40 object-cover" />
               <div>
                 <h2 className="text-2xl font-semibold">Lubna AP</h2>
                 <p className="mt-1 text-muted-foreground">Software Engineer</p>
