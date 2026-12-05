@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 });
 
 export const NAV = ["about", "skills", "projects", "experience", "education", "contact"];
-export const ROLES = ["Backend Engineer", "Django & Node.js", "React"];
+export const ROLES = ["Full-Stack Software Engineer", "Backend Engineer", "Django & Node.js", "React"];
 const LINKEDIN = "https://www.linkedin.com/in/lubnaap5854/";
 const GITHUB = "https://github.com/aplubna92";
 
@@ -222,8 +222,8 @@ function Index() {
 
       <section id="top" className="relative mx-auto flex min-h-screen max-w-6xl flex-col-reverse items-center justify-center gap-12 px-6 pt-24 md:flex-row md:justify-between">
         <Reveal className="max-w-xl text-center md:text-left">
-          <p className="font-mono text-primary">Hi, I'm Lubna AP</p>
-          <h1 className="mt-2 text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">Full-Stack <span className="text-gradient">Software Engineer</span></h1>
+          {/* <p className="font-mono text-primary">Hi, I'm Lubna AP</p> */}
+          <h1 className="mt-2 text-4xl font-bold leading-[1.08] tracking-tight md:text-6xl">Hi, I'm <span className="text-gradient">Lubna A P</span></h1>
           <p className="mt-4 h-8 text-xl md:text-2xl"><Typing words={ROLES} /></p>
           <p className="mt-6 text-lg text-muted-foreground">I build e-commerce, subscription and MLM platforms that handle real orders, payouts and international shipping — three production platforms built with Django, Node.js and React.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
